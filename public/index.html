@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Truck Sim Test</title>
+
+    <!-- NOTE:
+         This project uses ES modules + import maps. Most browsers will NOT allow this when opening
+         the file directly (file://) via "Run current file".
+         Use the dev server instead: http://localhost:5173/public/index.html
+    -->
+    <script>
+        // Friendly hint when someone opens index.html directly.
+        if (location.protocol === 'file:') {
+            document.addEventListener('DOMContentLoaded', () => {
+                const msg = document.createElement('div');
+                msg.style.position = 'fixed';
+                msg.style.left = '0';
+                msg.style.right = '0';
+                msg.style.top = '0';
+                msg.style.padding = '12px 16px';
+                msg.style.background = 'rgba(0,0,0,0.85)';
+                msg.style.color = '#fff';
+                msg.style.fontFamily = 'system-ui, Arial';
+                msg.style.fontSize = '14px';
+                msg.style.zIndex = '999999';
+                msg.style.borderBottom = '1px solid rgba(255,255,255,0.15)';
+                msg.innerHTML = `
+                  <b>⚠️ Spustenie cez „Run current file“ nebude fungovať správne.</b><br>
+                  Tento projekt používa ES moduly + import mapy, ktoré prehliadač pri <code>file://</code> často blokuje.<br>
+                  Spusti server a otvor: <code>http://localhost:5173/public/index.html</code>
+                `;
+                document.body.appendChild(msg);
+            });
+        }
+    </script>
+
+    <script type="importmap">
+        {
+          "imports": {
+            "three": "https://unpkg.com/three@0.180.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.180.0/examples/jsm/",
+            "three/examples/jsm/": "https://unpkg.com/three@0.180.0/examples/jsm/",
+            "cannon-es": "https://unpkg.com/cannon-es@0.20.0/dist/cannon-es.js"
+          }
+        }
+    </script>
+
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #000;
+        }
+    </style>
+</head>
+<body>
+<!-- Updated: 2025-11-11 - Wheel rotation FIX v5 - X AXIS CORRECT -->
+<script type="module" src="../src/main.js"></script>
+</body>
+</html>
